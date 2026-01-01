@@ -1,0 +1,68 @@
+xbox_virtual_dbus:
+  # Joystick device path
+  device: "/dev/input/js0"
+  
+  # Publish rate (Hz)
+  publish_rate: 100
+  
+  # Axis mapping
+  # Xbox axis indices: 0=Left Stick X, 1=Left Stick Y, 2=Left Trigger, 
+  #                    3=Right Stick X, 4=Right Stick Y, 5=Right Trigger
+  axis_mapping:
+    ch_l_x: 0      # Left stick X
+    ch_l_y: 1      # Left stick Y
+    ch_r_x: 3      # Right stick X
+    ch_r_y: 4      # Right stick Y
+    wheel_lt: 2    # Left trigger (negative)
+    wheel_rt: 5    # Right trigger (positive)
+    mouse_x: 3     # Right stick X for mouse
+    mouse_y: 4     # Right stick Y for mouse
+  
+  # Button mapping
+  # Xbox button indices: 0=A, 1=B, 2=X, 3=Y, 4=LB, 5=RB, 6=Back, 7=Start,
+  #                      8=Left Stick, 9=Right Stick, 10=D-Pad Left, 11=D-Pad Right,
+  #                      12=D-Pad Up, 13=D-Pad Down
+  button_mapping:
+    # Mouse buttons
+    p_l: 0         # A button
+    p_r: 1         # B button
+    
+    # Switch s_r (right switch)
+    s_r_up: 12     # D-Pad Up
+    s_r_down: 13   # D-Pad Down
+    
+    # Switch s_l (left switch)
+    s_l_up_combo: [4, 5]   # LB + RB combo
+    s_l_down: 6            # Back button
+    
+    # Keyboard mapping
+    key_w: 3        # Y button
+    key_s: 0        # A button
+    key_a: 2        # X button
+    key_d: 1        # B button
+    key_shift: 4    # LB button
+    key_ctrl: 5     # RB button
+    key_q: 6        # Back button
+    key_e: 7        # Start button
+    key_r: 8        # Left Stick button
+    key_f: 9        # Right Stick button
+    key_g: 10       # D-Pad Left
+    key_z: 11       # D-Pad Right
+    key_x: 12       # D-Pad Up
+    key_c: 13       # D-Pad Down
+    key_v: -1       # Not mapped
+    key_b: -1       # Not mapped
+  
+  # Axis inversion
+  axis_inversion:
+    ch_l_y: true    # Invert left stick Y
+    ch_r_y: true    # Invert right stick Y
+    mouse_y: true   # Invert mouse Y
+  
+  # Scale factors
+  scale_factors:
+    mouse: 1600.0   # Mouse movement scale
+    ch_l_x: 0.0
+    ch_l_y: 0.0
+    ch_r_x: 2.0
+    ch_r_y: 2.0

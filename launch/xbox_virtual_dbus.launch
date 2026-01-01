@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Load configuration -->
+  <rosparam command="load" file="$(find xbox_virtual_dbus)/config/xbox_mapping.yaml" />
+  
+  <!-- Xbox Virtual Dbus Node -->
+  <node name="xbox_virtual_dbus" pkg="xbox_virtual_dbus" type="xbox_virtual_dbus" output="screen">
+    <!-- Joystick device path, default is /dev/input/js0 -->
+    <param name="device" value="/dev/input/js0" />
+  </node>
+</launch>
