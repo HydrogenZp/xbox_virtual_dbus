@@ -61,7 +61,7 @@ def validate_button_mapping(button_mapping):
             print(f"  ❌ Invalid button mapping for {button}: {value} (must be integer)")
             return False
         
-        if value >= 0 and (value < 0 or value > 13):
+        if value >= 0 and value > 13:
             print(f"  ⚠️  Warning: button mapping for {button} is {value} (expected 0-13 or -1 for unmapped)")
         
         print(f"  ✅ {button}: {value}")
@@ -90,7 +90,7 @@ def validate_button_mapping(button_mapping):
             return False
         
         # -1 is valid for unmapped keys
-        if value >= 0 and (value < 0 or value > 13):
+        if value >= 0 and value > 13:
             print(f"  ⚠️  Warning: keyboard mapping for {key} is {value} (expected 0-13 or -1 for unmapped)")
         
         status = "✅" if value >= 0 else "⚪"
