@@ -112,11 +112,25 @@ install(
 ## Testing ##
 #############
 
-#if (${CATKIN_ENABLE_TESTING})
-#  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pthread")
-#  ## Add gtest based cpp test target and link libraries
-#  catkin_add_gtest(${PROJECT_NAME}-test
-#      test/test_ros_package_template.cpp
-#      test/AlgorithmTest.cpp)
-#  target_link_libraries(${PROJECT_NAME}-test ${PROJECT_NAME}_core)
-#endif ()
+if (CATKIN_ENABLE_TESTING)
+  find_package(rostest REQUIRED)
+  
+  # Add gtest based cpp test target and link libraries
+  catkin_add_gtest(${PROJECT_NAME}_test
+      test/test_xbox_ros_bridge.cpp
+      src/xbox_ros_bridge.cpp)
+  
+  target_include_directories(${PROJECT_NAME}_test PRIVATE
+    include
+    ${catkin_INCLUDE_DIRS}
+  )
+  
+  target_link_libraries(${PROJECT_NAME}_test
+    ${catkin_LIBRARIES}
+    ${GTEST_LIBRARIES}
+  )
+  
+  add_dependencies(${PROJECT_NAME}_test
+    ${catkin_EXPORTED_TARGETS}
+  )
+endif()

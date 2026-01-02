@@ -1,0 +1,16 @@
+# Build artifacts
+build/
+devel/
+*.o
+*.so
+*.a
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ROS specific
+CATKIN_IGNORE
